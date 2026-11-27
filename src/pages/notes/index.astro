@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteList from '../../components/NoteList.astro';
+import { publishedNotes } from '../../lib/notes';
+const notes = await publishedNotes();
+---
+<Base title="All notes | RevenueOperations.si" description="Every reviewed HubSpot gotcha and RevOps note, newest verification first.">
+  <h1>All notes</h1>
+  <NoteList notes={notes} />
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import NoteList from '../components/NoteList.astro';
+import { SITE } from '../lib/site';
+import { publishedNotes } from '../lib/notes';
+const notes = await publishedNotes();
+const jsonld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, description: SITE.tagline,
+    publisher: { '@id': SITE.orgId }, author: { '@id': SITE.personId } },
+  { '@type': 'Organization', '@id': SITE.orgId, name: 'RevOpsDev', url: 'https://revopsdev.com' },
+  { '@type': 'Person', '@id': SITE.personId, name: 'Sharoze Iftikhar', url: 'https://sharozeiftikhar.com/' },
+]};
+---
+<Base title="RevenueOperations.si: Reviewed HubSpot gotchas and RevOps notes" description={SITE.tagline} jsonld={jsonld}>
+  <h1>HubSpot gotchas, checked and dated</h1>
+  <p class="muted">Short notes from real HubSpot and RevOps work: limits, tier requirements and behaviours the docs leave easy to miss. Each note states the answer first, links its sources and shows when it was last verified.</p>
+  {notes.length ? <NoteList notes={notes} /> : <p>The first notes are on their way.</p>}
+</Base>

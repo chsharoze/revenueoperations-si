@@ -1,0 +1,19 @@
+---
+import { fmtDate } from '../lib/site';
+const { notes } = Astro.props;
+---
+<ul class="notes">
+  {notes.map((n: any) => (
+    <li>
+      <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+      <p>{n.data.answer}</p>
+      <span class="meta">{n.data.area} · last verified {fmtDate(n.data.lastVerified)}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  .notes { list-style:none; padding:0; margin:24px 0 0; }
+  .notes li { border:1px solid var(--border); background:var(--card); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  .notes a { font-weight:600; text-decoration:none; font-size:1.1rem; }
+  .notes p { margin:6px 0 8px; color:var(--text); }
+</style>

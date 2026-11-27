@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { SITE, fmtDate, isoDate } from '../../lib/site';
+import { publishedNotes } from '../../lib/notes';
+export async function getStaticPaths() {
+  const notes = await publishedNotes();
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+const d = note.data;
+const url = `${SITE.url}/notes/${note.id}/`;
+const jsonld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'TechArticle', '@id': `${url}#article`, headline: d.title, description: d.description, abstract: d.answer,
+    url, mainEntityOfPage: url, datePublished: isoDate(d.published), dateModified: isoDate(d.lastVerified),
+    author: { '@id': SITE.personId }, publisher: { '@id': SITE.orgId }, isPartOf: { '@id': `${SITE.url}/#website` },
+    about: [{ '@type': 'SoftwareApplication', name: 'HubSpot', applicationCategory: 'BusinessApplication' }],
+    citation: d.sources.map((s) => s.url), inLanguage: 'en' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Notes', item: `${SITE.url}/notes/` },
+    { '@type': 'ListItem', position: 2, name: d.title, item: url } ] },
+  { '@type': 'Person', '@id': SITE.personId, name: 'Sharoze Iftikhar', url: 'https://sharozeiftikhar.com/' },
+  { '@type': 'Organization', '@id': SITE.orgId, name: 'RevOpsDev', url: 'https://revopsdev.com' },
+]};
+---
+<Base title={`${d.title} | RevenueOperations.si`} description={d.description} jsonld={jsonld} type="article">
+  <p class="meta"><a href="/notes/">Notes</a> · {d.area}</p>
+  <h1>{d.title}</h1>
+  <p class="answer">{d.answer}</p>
+  <p class="meta">Last verified {fmtDate(d.lastVerified)} · first published {fmtDate(d.published)} · by <a href="https://sharozeiftikhar.com/">Sharoze Iftikhar</a></p>
+  <article><Content /></article>
+  <h2>Sources</h2>
+  <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>
+</Base>
+<style>
+  .answer { font-size:1.2rem; border-left:3px solid var(--accent); padding:4px 0 4px 16px; margin:20px 0; }
+</style>
