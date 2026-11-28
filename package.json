@@ -15,5 +15,9 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@cloudflare/workerd-darwin-arm64": "^1.20261127.1",
+    "wrangler": "^4.169.0"
   }
 }
