@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -17,7 +18,9 @@
     "astro": "^7.4.13"
   },
   "devDependencies": {
-    "@cloudflare/workerd-darwin-arm64": "^1.20261127.1",
     "wrangler": "^4.169.0"
+  },
+  "optionalDependencies": {
+    "@cloudflare/workerd-darwin-arm64": "^1.20261127.1"
   }
 }
