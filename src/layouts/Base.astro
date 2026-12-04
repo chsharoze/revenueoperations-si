@@ -52,6 +52,7 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
     table { border-collapse:collapse; width:100%; font-size:15px; } th,td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
     footer.site { border-top:1px solid var(--border); padding:24px 0 40px; font-size:14px; color:var(--muted); }
     footer.site a { color:var(--muted); }
+    footer.site .also { margin:10px 0 0; }
   </style>
 </head>
 <body>
@@ -64,6 +65,10 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
     Written and reviewed by <a href="https://sharozeiftikhar.com/">Sharoze Iftikhar</a>, from the team at{' '}
     <a href="https://revopsdev.com/?utm_source=revenueoperations.si&amp;utm_medium=referral&amp;utm_campaign=ro-footer">RevOpsDev</a>.
     Not affiliated with HubSpot, Inc.
+    <p class="also">
+      <a href="https://mcp.revopsdev.com/docs">RevOps Field Notes</a>: this site's notes for AI assistants, as an MCP server.<br />
+      <a href="https://agentreadyinbound.com">Agent-Ready Inbound</a>: five levels for inbound that works with AI assistants.
+    </p>
   </div></footer>
 </body>
 </html>

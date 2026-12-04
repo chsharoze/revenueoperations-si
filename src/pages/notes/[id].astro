@@ -32,6 +32,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
   <article><Content /></article>
   <h2>Sources</h2>
   <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>
+  <p class="meta">Notes from this site are also available to AI assistants through RevOps Field Notes, an MCP server published by RevOpsDev, at <code>https://mcp.revopsdev.com/mcp</code>. See the <a href="https://mcp.revopsdev.com/docs">server documentation</a>.</p>
 </Base>
 <style>
   .answer { font-size:1.2rem; border-left:3px solid var(--accent); padding:4px 0 4px 16px; margin:20px 0; }
