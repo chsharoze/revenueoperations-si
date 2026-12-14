@@ -24,7 +24,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'Organization', '@id': SITE.orgId, name: 'RevOpsDev', url: 'https://revopsdev.com' },
 ]};
 ---
-<Base title={`${d.title} | RevenueOperations.si`} description={d.description} jsonld={jsonld} type="article">
+<Base title={d.title} description={d.description} jsonld={jsonld} type="article">
   <p class="meta"><a href="/notes/">Notes</a> · {d.area}</p>
   <h1>{d.title}</h1>
   <p class="answer">{d.answer}</p>

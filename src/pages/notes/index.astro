@@ -2,9 +2,30 @@
 import Base from '../../layouts/Base.astro';
 import NoteList from '../../components/NoteList.astro';
 import { publishedNotes } from '../../lib/notes';
+import { SITE } from '../../lib/site';
 const notes = await publishedNotes();
+const title = 'All notes | RevenueOperations.si';
+const description = 'Every reviewed HubSpot gotcha and RevOps note, newest verification first.';
+const url = `${SITE.url}/notes/`;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  url,
+  name: title,
+  description,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: notes.map((note, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: note.data.title,
+      url: `${url}${note.id}/`,
+    })),
+  },
+};
 ---
-<Base title="All notes | RevenueOperations.si" description="Every reviewed HubSpot gotcha and RevOps note, newest verification first.">
+<Base title={title} description={description} jsonld={jsonld}>
   <h1>All notes</h1>
   <NoteList notes={notes} />
 </Base>

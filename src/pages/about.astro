@@ -1,7 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+const title = 'About | RevenueOperations.si';
+const description = 'How RevenueOperations.si notes are written, sourced and re-verified.';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: `${SITE.url}/about/`,
+  name: title,
+  description,
+  author: { '@id': SITE.personId },
+  isPartOf: { '@id': `${SITE.url}/#website` },
+};
 ---
-<Base title="About | RevenueOperations.si" description="How RevenueOperations.si notes are written, sourced and re-verified.">
+<Base title={title} description={description} jsonld={jsonld}>
   <h1>About these notes</h1>
   <p>RevenueOperations.si collects HubSpot and RevOps gotchas found during real implementation work. Each note opens with the answer, cites the HubSpot documentation or product behaviour it rests on, and shows the date it was last checked. HubSpot changes often, so a note that has not been re-verified recently says so.</p>
   <p>The notes are written and reviewed by <a href="https://sharozeiftikhar.com/">Sharoze Iftikhar</a>, a HubSpot Certified Trainer, and published by <a href="https://revopsdev.com/?utm_source=revenueoperations.si&amp;utm_medium=referral&amp;utm_campaign=ro-about">RevOpsDev</a>. Found something out of date? <a href="https://sharozeiftikhar.com/contact/">Send a correction</a>.</p>
