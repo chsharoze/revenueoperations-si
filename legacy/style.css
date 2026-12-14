@@ -4,7 +4,7 @@
   --accent-color: #f5a623;
   --accent-hover: #e09214;
   --text-primary: #f0f0f0;
-  --text-secondary: #888;
+  --text-secondary: #999999;
   --border-color: #2a2a2a;
 }
 
@@ -144,12 +144,16 @@ footer p {
 .inquiry-form input,
 .inquiry-form textarea {
   background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
+  border: 1px solid;
   border-radius: 8px;
   padding: 12px 16px;
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.95rem;
+}
+
+.inquiry-form :is(input, select, textarea) {
+  border-color: #666666;
 }
 
 .inquiry-form input::placeholder,
