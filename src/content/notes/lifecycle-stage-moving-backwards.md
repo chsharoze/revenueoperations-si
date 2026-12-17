@@ -31,3 +31,5 @@ You also need to distinguish the legacy "Became a [stage] date" properties from 
 Do not assume that creating a new deal will return a Customer contact to Opportunity. The deal settings do not make that backward change.
 
 Do not expect the calculated stage properties to reset when you move backwards. Keep the legacy date behaviour separate when you review the record's stage history.
+
+For the default stages, how each tool sets them and the stage date properties, see the [HubSpot lifecycle stage guide](/notes/hubspot-lifecycle-stage/).
