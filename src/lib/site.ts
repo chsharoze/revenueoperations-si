@@ -4,7 +4,7 @@ export const SITE = {
   tagline: 'Reviewed HubSpot gotchas and RevOps notes, each with the date it was last checked.',
   ga4: 'G-51VWT374B0',
   personId: 'https://sharozeiftikhar.com/#person',
-  orgId: 'https://sharozeiftikhar.com/#organization',
+  orgId: 'https://revopsdev.com/#organization',
 };
 export const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
